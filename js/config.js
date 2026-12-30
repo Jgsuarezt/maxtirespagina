@@ -25,6 +25,8 @@ window.MAXS_CONFIG = {
   googleRating: "",
   googleReviewCount: "",
   googleReviews: [],
+  // Pega aquí el código embed de Featurable, Trustindex o Elfsight para reseñas en vivo automáticas.
+  googleReviewsWidgetHtml: "",
   schedule: [
     { days: "Horario actualizado", hours: "Ver disponibilidad del día en Google Maps" }
   ]

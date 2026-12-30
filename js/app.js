@@ -63,6 +63,19 @@
     if (!container) return;
 
     const mapsUrl = cfg.googleMapsUrl || "https://share.google/biPClMdbduAF9ZNNR";
+
+    // Live embedded widget (Featurable, Trustindex, Elfsight, etc.)
+    if (cfg.googleReviewsWidgetHtml && cfg.googleReviewsWidgetHtml.trim()) {
+      container.innerHTML = `<div class="reviews-widget-wrap">${cfg.googleReviewsWidgetHtml}</div>`;
+      container.querySelectorAll("script").forEach(oldScript => {
+        const newScript = document.createElement("script");
+        Array.from(oldScript.attributes).forEach(attr => newScript.setAttribute(attr.name, attr.value));
+        newScript.textContent = oldScript.textContent;
+        oldScript.parentNode.replaceChild(newScript, oldScript);
+      });
+      return;
+    }
+
     const list = Array.isArray(cfg.googleReviews) ? cfg.googleReviews : [];
 
     const starSvg = filled => `
