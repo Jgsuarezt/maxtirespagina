@@ -65,7 +65,7 @@ window.MAXS_DATA = {
       code: "07",
       title: "Llantas y enllantaje",
       tag: "INVENTARIO",
-      desc: "Medidas desde Rin 13 hasta Rin 18+ listas en bodega para auto, SUV, camioneta 4x4 y vehículos de trabajo."
+      desc: "Medidas desde Rin 13 hasta Rin 20 listas en bodega para auto, SUV, camioneta 4x4 y vehículos de trabajo."
     },
     {
       id: "aros-deportivos",
@@ -303,7 +303,7 @@ window.MAXS_DATA = {
       code: "01",
       title: "Deportivos de 5 y 6 brazos",
       desc: "Acabado plata brillante, centros cóncavos y pestaña profunda para sedanes y hatchbacks.",
-      specs: "RINES 14 / 15 / 16 / 17"
+      specs: "RINES DEL 13 AL 20"
     },
     {
       code: "02",
