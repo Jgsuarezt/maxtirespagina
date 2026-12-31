@@ -7,7 +7,7 @@ window.MAXS_CONFIG = {
   slogan: "Rueda Seguro",
   cityLabel: "Sur de Quito, Cutuglahua, Pichincha",
   exactAddress: "",
-  googleMapsUrl: "https://share.google/biPClMdbduAF9ZNNR",
+  googleMapsUrl: "https://maps.app.goo.gl/K9SckzSXsFibLeip7",
   // Número de WhatsApp en formato internacional sin "+" ni espacios (ej. "593991234567").
   whatsappNumber: "",
   phoneDisplay: "",

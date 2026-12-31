@@ -28,7 +28,7 @@
     if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
     if (cfg.googleMapsUrl) {
-      document.querySelectorAll('a[href*="share.google"]').forEach(a => {
+      document.querySelectorAll('a[href*="maps.app.goo.gl"], a[href*="share.google"]').forEach(a => {
         a.href = cfg.googleMapsUrl;
       });
     }
