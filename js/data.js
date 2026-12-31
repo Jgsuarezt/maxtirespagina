@@ -1,84 +1,83 @@
 /**
- * Datos reales de marcas, catálogo observado en stock, servicios y galería
- * de MAX'S TIRES — Rueda Seguro.
+ * Datos reales de marcas, servicios, inventario visible en fotos y galería
+ * de MAX'S TIRES. Copy directo en español, sin tono corporativo.
  */
 window.MAXS_DATA = {
   brands: [
-    { name: "MAXXIS", role: "Alto rendimiento y turismo" },
-    { name: "CONTINENTAL", role: "Seguridad alemana" },
-    { name: "GENERAL TIRE", role: "Todo terreno y SUV" },
-    { name: "BARUM", role: "Durabilidad europea" },
-    { name: "TRIANGLE", role: "Eficiencia y tracción" },
+    { name: "MAXXIS", role: "Alto agarre y carretera" },
+    { name: "CONTINENTAL", role: "Frenado y precisión" },
+    { name: "GENERAL TIRE", role: "Camioneta y 4x4" },
+    { name: "BARUM", role: "Larga duración" },
+    { name: "TRIANGLE", role: "Buen rendimiento diario" },
     { name: "MAZZINI", role: "Auto, SUV y 4x4" },
-    { name: "KAPSEN", role: "Resistencia y carga" },
-    { name: "KINGBOSS", role: "Camioneta LT" },
-    { name: "ZMAX", role: "Confort urbano" },
+    { name: "KAPSEN", role: "Carga y todo terreno" },
+    { name: "KINGBOSS", role: "Camioneta reforzada" },
+    { name: "ZMAX", role: "Manejo urbano" },
     { name: "JOYROAD", role: "Uso diario" },
-    { name: "WANDA TYRE", role: "SUV y multipropósito" }
+    { name: "WANDA TYRE", role: "SUV y ruta mixta" }
   ],
 
   services: [
     {
       id: "alineacion",
-      title: "Alineación Computarizada",
-      tag: "Precisión",
-      desc: "Calibración exacta de ángulos para un volante firme, mayor estabilidad en carretera y desgaste parejo de tus llantas.",
-      icon: "alignment"
+      code: "01",
+      title: "Alineación computarizada",
+      tag: "DIRECCIÓN",
+      desc: "Dejamos tu volante recto y el tren delantero en sus medidas exactas para que tus llantas duren mucho más."
     },
     {
       id: "balanceo",
-      title: "Balanceo de Precisión",
-      tag: "Suavidad",
-      desc: "Eliminamos vibraciones en el volante y cuidamos tu suspensión para un manejo silencioso a cualquier velocidad.",
-      icon: "balance"
+      code: "02",
+      title: "Balanceo de precisión",
+      tag: "RODAJE",
+      desc: "Quitamos esa vibración molesta en el timón al subir de velocidad y cuidamos los rodamientos de tu vehículo."
     },
     {
       id: "caster-camber",
+      code: "03",
       title: "Caster y Camber",
-      tag: "Geometría",
-      desc: "Ajuste especializado de ángulos de inclinación y avance cuando tu vehículo jala hacia un lado o gasta llantas por los bordes.",
-      icon: "geometry"
+      tag: "GEOMETRÍA",
+      desc: "Corregimos la inclinación de las ruedas cuando tu carro jala hacia un costado o come las llantas por los bordes."
     },
     {
       id: "frenos",
-      title: "ABC de Frenos",
-      tag: "Seguridad",
-      desc: "Revisión completa, limpieza, regulación y cambio de pastillas, zapatas y discos para una frenada confiable.",
-      icon: "brakes"
+      code: "04",
+      title: "ABC de frenos",
+      tag: "FRENADO",
+      desc: "Limpieza, regulación y cambio de pastillas, zapatas y discos para que frenes firme en seco y en lluvia."
     },
     {
       id: "amortiguadores",
-      title: "Amortiguadores y Suspensión",
-      tag: "Estabilidad",
-      desc: "Diagnóstico y reemplazo de amortiguadores, rótulas, terminales y bujes para absorber cada bache con control.",
-      icon: "suspension"
+      code: "05",
+      title: "Amortiguadores y suspensión",
+      tag: "SUSPENSIÓN",
+      desc: "Revisamos y cambiamos amortiguadores, rótulas, terminales y bujes para eliminar golpes secos en baches."
     },
     {
       id: "mecanica-rapida",
-      title: "Mecánica Rápida",
-      tag: "Express",
-      desc: "Mantenimiento preventivo ágil y confiable para que salgas del taller listo para rodar sin largas esperas.",
-      icon: "wrench"
+      code: "06",
+      title: "Mecánica rápida",
+      tag: "TALLER",
+      desc: "Mantenimiento puntual y ágil para resolver fallas comunes sin dejar tu vehículo parado días enteros."
     },
     {
       id: "llantas-enllantaje",
-      title: "Venta y Enllantaje",
-      tag: "Stock real",
-      desc: "Amplio inventario en medidas desde Rin 13 hasta Rin 18+ para auto, SUV, camioneta 4x4 y vehículos de trabajo.",
-      icon: "tire"
+      code: "07",
+      title: "Llantas y enllantaje",
+      tag: "INVENTARIO",
+      desc: "Medidas desde Rin 13 hasta Rin 18+ listas en bodega para auto, SUV, camioneta 4x4 y vehículos de trabajo."
     },
     {
       id: "aros-deportivos",
-      title: "Aros Deportivos y Off-Road",
-      tag: "Estilo",
-      desc: "Exhibidor iluminado con aros de aleación en acabados negro mate, maquinado, plata y diseños beadlock.",
-      icon: "rim"
+      code: "08",
+      title: "Aros deportivos y 4x4",
+      tag: "ESTÉTICA",
+      desc: "Exhibidor físico con aros de aleación en plata, negro mate y bicolor maquinado, con montaje en el momento."
     }
   ],
 
   /**
-   * Medidas reales identificadas directamente en las fotografías del stock del local.
-   * No se inventan precios ni cantidades exactas; cada tarjeta permite cotizar al instante.
+   * Medidas reales identificadas en las fotografías del inventario del local.
    */
   catalog: [
     {
@@ -89,9 +88,9 @@ window.MAXS_DATA = {
       rim: "R15",
       category: "camioneta",
       categoryLabel: "Camioneta A/T",
-      use: "Todo terreno · 104/101 S",
+      use: "Todo terreno / Índice 104/101 S",
       image: "assets/img/llantas-todoterreno-rack.jpg",
-      badge: "Todo Terreno"
+      badge: "TODO TERRENO"
     },
     {
       id: "general-grabber-255-70r16",
@@ -101,9 +100,9 @@ window.MAXS_DATA = {
       rim: "R16",
       category: "camioneta",
       categoryLabel: "Camioneta A/T",
-      use: "Mixto carretera / tierra · 111 S",
+      use: "Asfalto y tierra / Índice 111 S",
       image: "assets/img/llantas-camioneta-at.jpg",
-      badge: "Alta Demanda"
+      badge: "MUY BUSCADA"
     },
     {
       id: "mazzini-giantxplorer-265-75r16",
@@ -113,9 +112,9 @@ window.MAXS_DATA = {
       rim: "R16",
       category: "camioneta",
       categoryLabel: "Camioneta A/T",
-      use: "10PR · 123/120 S · Letras blancas",
+      use: "10 lonas (10PR) / Letras blancas / 123/120 S",
       image: "assets/img/llantas-camioneta-at.jpg",
-      badge: "Reforzada 10PR"
+      badge: "REFORZADA 10PR"
     },
     {
       id: "kapsen-rs23-245-70r16",
@@ -125,9 +124,9 @@ window.MAXS_DATA = {
       rim: "R16",
       category: "camioneta",
       categoryLabel: "Camioneta A/T",
-      use: "All-Terrain · 111 T XL",
+      use: "Uso mixto A/T / 111 T XL",
       image: "assets/img/llantas-camioneta-at.jpg",
-      badge: "All-Terrain"
+      badge: "TODO TERRENO"
     },
     {
       id: "kingboss-rf18-255-70r16",
@@ -137,9 +136,9 @@ window.MAXS_DATA = {
       rim: "R16",
       category: "camioneta",
       categoryLabel: "Camioneta A/T",
-      use: "Tracción reforzada · 115/112 Q",
+      use: "Tracción reforzada / 115/112 Q",
       image: "assets/img/llantas-camioneta-at.jpg",
-      badge: "Camioneta LT"
+      badge: "CAMIONETA LT"
     },
     {
       id: "maxxis-mp10-195-60r15",
@@ -149,9 +148,9 @@ window.MAXS_DATA = {
       rim: "R15",
       category: "auto",
       categoryLabel: "Auto",
-      use: "Turismo · Silenciosa · 88 H",
+      use: "Rodaje silencioso para ciudad y carretera / 88 H",
       image: "assets/img/llantas-maxxis-y-aros.jpg",
-      badge: "Confort"
+      badge: "CONFORT"
     },
     {
       id: "maxxis-victra-195-55r15",
@@ -161,9 +160,9 @@ window.MAXS_DATA = {
       rim: "R15",
       category: "auto",
       categoryLabel: "Auto",
-      use: "Diseño direccional · Deportivo",
+      use: "Labrado direccional en V para agarre deportivo",
       image: "assets/img/llantas-maxxis-y-aros.jpg",
-      badge: "Deportiva"
+      badge: "DEPORTIVA"
     },
     {
       id: "triangle-tr928-195-55r15",
@@ -173,9 +172,9 @@ window.MAXS_DATA = {
       rim: "R15",
       category: "auto",
       categoryLabel: "Auto",
-      use: "Ciudad y autopista · 85 H",
+      use: "Estable en ciudad y autopista / 85 H",
       image: "assets/img/llantas-triangle-auto.jpg",
-      badge: "Touring"
+      badge: "CARRETERA"
     },
     {
       id: "kapsen-hd918-185-60r15",
@@ -185,9 +184,9 @@ window.MAXS_DATA = {
       rim: "R15",
       category: "auto",
       categoryLabel: "Auto",
-      use: "Bajo nivel de ruido · 84 H",
+      use: "Bajo ruido en cabina / 84 H",
       image: "assets/img/llantas-kapsen-rin15.jpg",
-      badge: "Urbana"
+      badge: "URBANA"
     },
     {
       id: "kapsen-rs01-205-55r16",
@@ -197,9 +196,9 @@ window.MAXS_DATA = {
       rim: "R16",
       category: "auto",
       categoryLabel: "Auto",
-      use: "Sedán / Hatchback · 91 V",
+      use: "Sedán y hatchback / 91 V",
       image: "assets/img/llantas-auto-sedan.jpg",
-      badge: "Sedán"
+      badge: "SEDÁN"
     },
     {
       id: "zmax-landgema-215-60r16",
@@ -208,8 +207,8 @@ window.MAXS_DATA = {
       size: "215/60 R16",
       rim: "R16",
       category: "suv",
-      categoryLabel: "SUV / Crossover",
-      use: "Estabilidad en seco y mojado · 95 V",
+      categoryLabel: "SUV",
+      use: "Buen agarre en seco y mojado / 95 V",
       image: "assets/img/llantas-auto-sedan.jpg",
       badge: "SUV"
     },
@@ -220,8 +219,8 @@ window.MAXS_DATA = {
       size: "235/60 R16",
       rim: "R16",
       category: "suv",
-      categoryLabel: "SUV / Crossover",
-      use: "Multipropósito SUV · 100 T",
+      categoryLabel: "SUV",
+      use: "Multipropósito para SUV / 100 T",
       image: "assets/img/taller-y-llantas-suv.jpg",
       badge: "SUV"
     },
@@ -232,10 +231,10 @@ window.MAXS_DATA = {
       size: "245/70 R16",
       rim: "R16",
       category: "suv",
-      categoryLabel: "SUV / Crossover",
-      use: "Carretera · 111 T",
+      categoryLabel: "SUV",
+      use: "Carretera H/T / 111 T",
       image: "assets/img/llantas-camioneta-at.jpg",
-      badge: "SUV / H/T"
+      badge: "SUV H/T"
     },
     {
       id: "mazzini-giantsaver-235-75r15lt",
@@ -244,10 +243,10 @@ window.MAXS_DATA = {
       size: "235/75 R15 LT",
       rim: "R15",
       category: "carga",
-      categoryLabel: "Carga / Comercial",
-      use: "Trabajo y ruta · 110/107 S",
+      categoryLabel: "Carga / Trabajo",
+      use: "Trabajo pesado y ruta / 110/107 S",
       image: "assets/img/bodega-llantas-stock.jpg",
-      badge: "Carga LT"
+      badge: "CARGA LT"
     },
     {
       id: "kapsen-rs01-195r14c",
@@ -256,10 +255,10 @@ window.MAXS_DATA = {
       size: "195 R14C",
       rim: "R14",
       category: "carga",
-      categoryLabel: "Carga / Comercial",
-      use: "Furgoneta y carga · 106/104 T",
+      categoryLabel: "Carga / Trabajo",
+      use: "Furgoneta y reparto / 106/104 T",
       image: "assets/img/bodega-llantas-stock.jpg",
-      badge: "Comercial C"
+      badge: "COMERCIAL C"
     },
     {
       id: "kapsen-rs01-195r15c",
@@ -268,10 +267,10 @@ window.MAXS_DATA = {
       size: "195 R15C",
       rim: "R15",
       category: "carga",
-      categoryLabel: "Carga / Comercial",
-      use: "Trabajo pesado · 106/104 T",
+      categoryLabel: "Carga / Trabajo",
+      use: "Trabajo diario con carga / 106/104 T",
       image: "assets/img/llantas-auto-sedan.jpg",
-      badge: "Comercial C"
+      badge: "COMERCIAL C"
     },
     {
       id: "joyroad-rx328-175-70r14",
@@ -281,9 +280,9 @@ window.MAXS_DATA = {
       rim: "R14",
       category: "auto",
       categoryLabel: "Auto",
-      use: "Económica y duradera · 84 T",
+      use: "Económica y rendidora / 84 T",
       image: "assets/img/llantas-triangle-auto.jpg",
-      badge: "Económica"
+      badge: "ECONÓMICA"
     },
     {
       id: "kapsen-hd918-185-70r13",
@@ -293,27 +292,30 @@ window.MAXS_DATA = {
       rim: "R13",
       category: "auto",
       categoryLabel: "Auto",
-      use: "Compactos · 86 T",
+      use: "Compactos / 86 T",
       image: "assets/img/llantas-rin13-rin14.jpg",
-      badge: "Rin 13"
+      badge: "RIN 13"
     }
   ],
 
   rimStyles: [
     {
-      title: "Deportivos 5 y 6 Brazos",
-      desc: "Acabado plata brillante, cóncavos y pestaña profunda para sedanes y hatchbacks.",
-      specs: "Rines 14\" · 15\" · 16\" · 17\""
+      code: "01",
+      title: "Deportivos de 5 y 6 brazos",
+      desc: "Acabado plata brillante, centros cóncavos y pestaña profunda para sedanes y hatchbacks.",
+      specs: "RINES 14 / 15 / 16 / 17"
     },
     {
-      title: "Bicolor Maquinado / Negro",
-      desc: "Cortes geométricos modernos de alto contraste que renuevan por completo la estética del vehículo.",
-      specs: "Múltiples apernaduras"
+      code: "02",
+      title: "Bicolor maquinado y negro",
+      desc: "Cortes geométricos de alto contraste que cambian por completo la presencia de tu vehículo.",
+      specs: "VARIAS APERNADURAS"
     },
     {
-      title: "Off-Road & Camioneta",
-      desc: "Diseños agresivos negro mate con detalles tipo beadlock para 4x4, SUV y trabajo rudo.",
-      specs: "Asesoría de calce y offset"
+      code: "03",
+      title: "Línea 4x4 y camioneta",
+      desc: "Diseños robustos en negro mate con detalle perimetral para camionetas y SUV de trabajo o aventura.",
+      specs: "CALCE Y DESPLAZAMIENTO VERIFICADO"
     }
   ],
 
@@ -321,55 +323,55 @@ window.MAXS_DATA = {
     {
       src: "assets/img/fachada-maxs-tires.jpg",
       category: "local",
-      title: "Fachada Principal MAX'S TIRES",
+      title: "Fachada principal MAX'S TIRES",
       caption: "Área de atención para alineación, balanceo, caster, camber, ABC de frenos, amortiguadores y mecánica rápida."
     },
     {
       src: "assets/img/exhibidor-aros-led.jpg",
       category: "aros",
-      title: "Exhibidor Iluminado de Aros",
-      caption: "Más de 20 diseños deportivos, clásicos, bicolor y off-road listos para probar y montar en tu vehículo."
+      title: "Exhibidor iluminado de aros",
+      caption: "Más de 20 diseños deportivos, clásicos, bicolor y 4x4 listos para probar y montar."
     },
     {
       src: "assets/img/aros-deportivos-exhibicion.jpg",
       category: "aros",
-      title: "Aros de Aleación y Deep Dish",
-      caption: "Colección de aros plata, negro brillante, maquinado y estilos cóncavos en nuestro showroom."
+      title: "Aros de aleación y labio profundo",
+      caption: "Modelos en plata, negro brillante, bicolor maquinado y estilos cóncavos en exhibición."
     },
     {
       src: "assets/img/aros-y-llantas-kapsen.jpg",
       category: "aros",
-      title: "Aros Off-Road + Llantas Kapsen",
-      caption: "Combina tus nuevos aros con llantas A/T o de carretera con montaje y balanceo en el mismo lugar."
+      title: "Aros 4x4 y llantas Kapsen",
+      caption: "Combina tus aros nuevos con llantas A/T o de carretera con montaje y balanceo al momento."
     },
     {
       src: "assets/img/llantas-todoterreno-rack.jpg",
       category: "llantas",
-      title: "Línea Todo Terreno y Rack",
-      caption: "General Tire Grabber A/TX LT 235/75 R15 junto a nuestro inventario organizado por medida."
+      title: "Línea todo terreno en rack",
+      caption: "General Tire Grabber A/TX LT 235/75 R15 junto al inventario organizado por medida."
     },
     {
       src: "assets/img/llantas-camioneta-at.jpg",
       category: "llantas",
-      title: "Stock para Camioneta y 4x4",
+      title: "Inventario para camioneta y 4x4",
       caption: "General Tire, Mazzini GiantXplorer AT, Kapsen RS23 y Kingboss RF18 en medidas R15 y R16."
     },
     {
       src: "assets/img/llantas-maxxis-y-aros.jpg",
       category: "llantas",
       title: "Maxxis Pragmatra y Victra",
-      caption: "Llantas de turismo y perfil deportivo con excelente agarre en seco y mojado."
+      caption: "Llantas de turismo y perfil deportivo con gran agarre en seco y mojado."
     },
     {
       src: "assets/img/bodega-llantas-stock.jpg",
       category: "local",
-      title: "Bodega Interna y Equipos",
-      caption: "Stock inmediato en líneas de auto, SUV y carga comercial (Mazzini, Kapsen e Infinity)."
+      title: "Bodega interna de llantas",
+      caption: "Disponibilidad inmediata en líneas de auto, SUV y carga comercial."
     },
     {
       src: "assets/img/taller-y-llantas-suv.jpg",
       category: "local",
-      title: "Zona de Servicio y SUV",
+      title: "Zona de servicio y SUV",
       caption: "Área equipada con herramientas hidráulicas y stock directo de Wanda Tyre y Triangle."
     }
   ]
