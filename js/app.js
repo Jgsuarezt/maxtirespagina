@@ -478,6 +478,149 @@
     targets.forEach(t => obs.observe(t));
   }
 
+  // --- Video Interactivo con Scroll (120 frames WebP en Canvas) ---
+  function initScrollCinema() {
+    const section = document.getElementById("experiencia-scroll");
+    const canvas = document.getElementById("scroll-video-canvas");
+    if (!section || !canvas) return;
+
+    const ctx = canvas.getContext("2d", { alpha: false });
+    const pctEl = document.getElementById("scroll-cinema-pct");
+    const fillEl = document.getElementById("scroll-progress-fill");
+    const tagEl = document.getElementById("scroll-phase-tag");
+    const titleEl = document.getElementById("scroll-phase-title");
+
+    const TOTAL_FRAMES = 120;
+    const frames = new Array(TOTAL_FRAMES);
+    const loaded = new Array(TOTAL_FRAMES).fill(false);
+
+    const phases = [
+      { until: 0.25, tag: "01 / INGRESO AL TALLER", title: "Llegas con tus llantas de serie" },
+      { until: 0.57, tag: "02 / ENLLANTAJE DE PRECISIÓN", title: "Montaje rápido de aros y llantas" },
+      { until: 0.85, tag: "03 / PRUEBA Y EQUILIBRIO", title: "Tracción firme en cada giro" },
+      { until: 1.01, tag: "04 / LISTO PARA RODAR", title: "Otro nivel de agarre y presencia" }
+    ];
+
+    const frameUrl = idx => `assets/frames/frame_${String(idx + 1).padStart(3, "0")}.webp`;
+
+    let currentFrame = 0;
+    let targetFrame = 0;
+    let lastDrawn = -1;
+    let rafId = null;
+
+    function drawFrame(index) {
+      let best = index;
+      if (!loaded[best]) {
+        // Busca el cuadro ya cargado más cercano para evitar parpadeos
+        for (let offset = 1; offset < TOTAL_FRAMES; offset++) {
+          if (best - offset >= 0 && loaded[best - offset]) {
+            best = best - offset;
+            break;
+          }
+          if (best + offset < TOTAL_FRAMES && loaded[best + offset]) {
+            best = best + offset;
+            break;
+          }
+        }
+      }
+      if (!loaded[best] || best === lastDrawn) return;
+      ctx.drawImage(frames[best], 0, 0, canvas.width, canvas.height);
+      lastDrawn = best;
+    }
+
+    function updateHud(progress) {
+      const pct = Math.round(progress * 100);
+      if (pctEl) pctEl.textContent = `${String(pct).padStart(2, "0")}%`;
+      if (fillEl) fillEl.style.width = `${progress * 100}%`;
+      const phase = phases.find(p => progress < p.until) || phases[phases.length - 1];
+      if (tagEl && tagEl.textContent !== phase.tag) tagEl.textContent = phase.tag;
+      if (titleEl && titleEl.textContent !== phase.title) titleEl.textContent = phase.title;
+    }
+
+    function loadSingleFrame(idx, onFirst) {
+      if (frames[idx]) return;
+      const img = new Image();
+      img.decoding = "async";
+      img.onload = () => {
+        loaded[idx] = true;
+        if (onFirst) {
+          drawFrame(idx);
+        } else if (Math.abs(idx - Math.round(currentFrame)) <= 2) {
+          lastDrawn = -1;
+          drawFrame(Math.round(currentFrame));
+        }
+      };
+      img.src = frameUrl(idx);
+      frames[idx] = img;
+    }
+
+    // 1) Carga inmediata del primer cuadro para vista instantánea
+    loadSingleFrame(0, true);
+
+    // 2) Precarga inteligente: primero 1 de cada 4 cuadros (cobertura total rápida), luego el resto
+    const order = [];
+    for (let i = 4; i < TOTAL_FRAMES; i += 4) order.push(i);
+    if (!order.includes(TOTAL_FRAMES - 1)) order.push(TOTAL_FRAMES - 1);
+    for (let i = 1; i < TOTAL_FRAMES; i++) {
+      if (!order.includes(i)) order.push(i);
+    }
+
+    let loadCursor = 0;
+    function pumpPreload() {
+      const batch = 6;
+      for (let k = 0; k < batch && loadCursor < order.length; k++) {
+        loadSingleFrame(order[loadCursor++], false);
+      }
+      if (loadCursor < order.length) {
+        if ("requestIdleCallback" in window) {
+          window.requestIdleCallback(pumpPreload, { timeout: 250 });
+        } else {
+          setTimeout(pumpPreload, 40);
+        }
+      }
+    }
+    pumpPreload();
+
+    function computeProgress() {
+      const rect = section.getBoundingClientRect();
+      const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 72;
+      const scrollable = Math.max(1, section.offsetHeight - (window.innerHeight - headerH));
+      const raw = (headerH - rect.top) / scrollable;
+      return Math.min(1, Math.max(0, raw));
+    }
+
+    function tick() {
+      const diff = targetFrame - currentFrame;
+      if (Math.abs(diff) > 0.08) {
+        currentFrame += diff * 0.24;
+        drawFrame(Math.round(currentFrame));
+        rafId = requestAnimationFrame(tick);
+      } else {
+        currentFrame = targetFrame;
+        drawFrame(Math.round(currentFrame));
+        rafId = null;
+      }
+    }
+
+    function onScroll() {
+      const progress = computeProgress();
+      targetFrame = progress * (TOTAL_FRAMES - 1);
+      updateHud(progress);
+      if (!rafId) rafId = requestAnimationFrame(tick);
+    }
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion) {
+      loadSingleFrame(TOTAL_FRAMES - 1, true);
+      updateHud(1);
+      return;
+    }
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    onScroll();
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     hydrateConfig();
     renderBrands();
@@ -492,5 +635,6 @@
     bindQuoteModal();
     bindHeaderAndMenu();
     initReveals();
+    initScrollCinema();
   });
 })();

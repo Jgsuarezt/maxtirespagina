@@ -165,6 +165,34 @@
       </div>
     </section>
 
+    <!-- Video Interactivo con Scroll -->
+    <section class="scroll-cinema" id="experiencia-scroll" aria-label="Animación interactiva de montaje de llantas y aros">
+      <div class="scroll-cinema-sticky">
+        <div class="scroll-cinema-stage">
+          <canvas id="scroll-video-canvas" width="1024" height="576" aria-label="Cambio de aros y llantas en MAX'S TIRES controlado con el scroll"></canvas>
+          <div class="scroll-cinema-vignette" aria-hidden="true"></div>
+
+          <div class="container scroll-cinema-hud">
+            <div class="scroll-cinema-top">
+              <span class="label-caps scroll-cinema-cue">DESLIZA ARRIBA O ABAJO PARA CONTROLAR</span>
+              <span class="label-caps scroll-cinema-pct" id="scroll-cinema-pct">00%</span>
+            </div>
+
+            <div class="scroll-cinema-bottom">
+              <div class="scroll-cinema-caption">
+                <span class="label-caps scroll-phase-tag" id="scroll-phase-tag">01 / INGRESO AL TALLER</span>
+                <h2 id="scroll-phase-title">Llegas con tus llantas de serie</h2>
+              </div>
+
+              <div class="scroll-progress-track" aria-hidden="true">
+                <div class="scroll-progress-fill" id="scroll-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Franja de Marcas -->
     <section class="brands-strip" aria-label="Marcas de llantas disponibles">
       <div class="container brands-inner">

@@ -71,7 +71,7 @@ body {
   color: var(--color-text);
   background: var(--color-surface);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img {
@@ -563,6 +563,141 @@ p {
   padding: var(--sp-4) var(--sp-3) var(--sp-2);
   background: linear-gradient(to top, rgba(9, 9, 11, 0.92), transparent);
   color: var(--color-text);
+}
+
+/* ==========================================================================
+   Video Interactivo con Scroll (Sticky Canvas Dramatic)
+   ========================================================================== */
+.scroll-cinema {
+  position: relative;
+  height: 300vh;
+  background: var(--color-surface);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.scroll-cinema-sticky {
+  position: sticky;
+  top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  width: 100%;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+
+.scroll-cinema-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#scroll-video-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.scroll-cinema-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(9, 9, 11, 0.72) 0%, transparent 22%, transparent 62%, rgba(9, 9, 11, 0.92) 100%),
+    radial-gradient(circle at center, transparent 58%, rgba(9, 9, 11, 0.48) 100%);
+}
+
+.scroll-cinema-hud {
+  position: absolute;
+  inset: 0;
+  padding: var(--sp-6) 0 var(--sp-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.scroll-cinema-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-4);
+}
+
+.scroll-cinema-cue {
+  color: var(--color-text);
+  background: rgba(9, 9, 11, 0.72);
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--brand);
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+}
+
+.scroll-cinema-pct {
+  color: var(--color-text);
+  background: rgba(9, 9, 11, 0.72);
+  border: 1px solid var(--border-subtle);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  min-width: 54px;
+  text-align: center;
+}
+
+.scroll-cinema-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.scroll-cinema-caption {
+  max-width: 620px;
+}
+
+.scroll-phase-tag {
+  display: inline-block;
+  color: var(--brand);
+  margin-bottom: var(--sp-2);
+}
+
+.scroll-cinema-caption h2 {
+  font-size: clamp(1.75rem, 4vw, 3.1rem);
+  font-weight: 900;
+  line-height: 1.02;
+  color: var(--color-text);
+  text-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+}
+
+.scroll-progress-track {
+  width: 100%;
+  height: 3px;
+  background: rgba(250, 250, 250, 0.16);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.scroll-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--brand);
+  will-change: width;
+}
+
+@media (max-width: 768px) {
+  .scroll-cinema {
+    height: 230vh;
+  }
+
+  .scroll-cinema-hud {
+    padding: var(--sp-4) 0 var(--sp-6);
+  }
+
+  .scroll-cinema-cue {
+    font-size: 0.66rem;
+    padding: 5px 8px;
+  }
 }
 
 /* ==========================================================================
