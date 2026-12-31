@@ -697,16 +697,53 @@ p {
 
 @media (max-width: 768px) {
   .scroll-cinema {
-    height: 230vh;
+    height: 200vh;
+  }
+
+  .scroll-cinema-sticky {
+    height: calc(100svh - var(--header-h));
+    background:
+      radial-gradient(circle at 50% 48%, rgba(220, 38, 38, 0.16), transparent 62%),
+      var(--color-surface);
+  }
+
+  .scroll-cinema-stage {
+    padding: 0;
+  }
+
+  #scroll-video-canvas {
+    width: 100%;
+    height: auto;
+    max-height: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.75);
+  }
+
+  .scroll-cinema-vignette {
+    background: linear-gradient(
+      to bottom,
+      rgba(9, 9, 11, 0.65) 0%,
+      transparent 18%,
+      transparent 82%,
+      rgba(9, 9, 11, 0.85) 100%
+    );
   }
 
   .scroll-cinema-hud {
-    padding: var(--sp-4) 0 var(--sp-6);
+    padding: var(--sp-6) 0 84px;
   }
 
   .scroll-cinema-cue {
     font-size: 0.66rem;
     padding: 5px 8px;
+  }
+
+  .scroll-cinema-caption h2 {
+    font-size: clamp(1.55rem, 6.2vw, 2.2rem);
+    text-shadow: none;
   }
 }
 
