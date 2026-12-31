@@ -6,7 +6,7 @@
   function hydrateConfig() {
     const addrEl = document.getElementById("cfg-address");
     const footerLoc = document.getElementById("footer-loc");
-    const locText = cfg.exactAddress ? `${cfg.exactAddress}, ${cfg.cityLabel}` : cfg.cityLabel;
+    const locText = cfg.exactAddress || cfg.cityLabel;
     if (addrEl && locText) addrEl.textContent = locText;
     if (footerLoc && locText) footerLoc.textContent = locText;
 
@@ -37,6 +37,8 @@
     const copyBtn = document.getElementById("btn-copy-quote");
     if (waBtn && cfg.whatsappNumber) {
       waBtn.hidden = false;
+      waBtn.classList.remove("btn-primary");
+      waBtn.classList.add("btn-whatsapp");
       if (copyBtn) {
         copyBtn.classList.remove("btn-primary");
         copyBtn.classList.add("btn-outline");
